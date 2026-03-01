@@ -1,0 +1,182 @@
+{
+	"name": "Shared Events",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 293075478619501
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 351467132544214,
+					"parameters": {
+						"object-to-create": "CursorSprite",
+						"layer": "\"Main\"",
+						"x": "-200",
+						"y": "-200",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-cursor-from-sprite",
+					"objectClass": "Mouse",
+					"sid": 257616969976793,
+					"parameters": {
+						"sprite": "CursorSprite"
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 704809966063110,
+					"parameters": {
+						"object-to-create": "Fader",
+						"layer": "\"Overlay\"",
+						"x": "ViewportMidX(\"Overlay\")",
+						"y": "ViewportMidY(\"Overlay\")",
+						"create-hierarchy": false,
+						"template-name": "\"FadeOut\""
+					}
+				}
+			],
+			"sid": 933532201757372
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "mouse-button-is-down",
+					"objectClass": "Mouse",
+					"sid": 443896696140578,
+					"parameters": {
+						"mouse-button": "left"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "CursorSprite",
+					"sid": 191843978448929,
+					"parameters": {
+						"animation": "\"Closed\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-cursor-from-sprite",
+					"objectClass": "Mouse",
+					"sid": 861135697670391,
+					"parameters": {
+						"sprite": "CursorSprite"
+					}
+				}
+			],
+			"sid": 293848107648208
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "else",
+					"objectClass": "System",
+					"sid": 241232573688471
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "CursorSprite",
+					"sid": 217630656804382,
+					"parameters": {
+						"animation": "\"Open\"",
+						"from": "beginning"
+					}
+				},
+				{
+					"id": "set-cursor-from-sprite",
+					"objectClass": "Mouse",
+					"sid": 201903788065557,
+					"parameters": {
+						"sprite": "CursorSprite"
+					}
+				}
+			],
+			"sid": 544385241076893
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 168212037478056,
+					"parameters": {
+						"object": "Text"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-effect-parameter",
+					"objectClass": "Text",
+					"sid": 483750014793793,
+					"parameters": {
+						"effect": "\"GlowHorizontal\"",
+						"parameter-index": "0",
+						"value": "Self.GlowForce"
+					}
+				},
+				{
+					"id": "set-effect-parameter",
+					"objectClass": "Text",
+					"sid": 116982551503086,
+					"parameters": {
+						"effect": "\"GlowVertical\"",
+						"parameter-index": "0",
+						"value": "Self.GlowForce"
+					}
+				}
+			],
+			"sid": 587080121528990
+		},
+		{
+			"functionName": "RandomChance",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "number",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Denominator",
+					"type": "number",
+					"initialValue": "1",
+					"comment": "",
+					"sid": 983398891773682
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-function-return-value",
+					"objectClass": "Functions",
+					"sid": 877242858740980,
+					"parameters": {
+						"value": "random(0,Denominator)>1"
+					}
+				}
+			],
+			"sid": 549078663933083
+		}
+	],
+	"sid": 540409956965275
+}

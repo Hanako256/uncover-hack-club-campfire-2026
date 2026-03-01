@@ -1,0 +1,105 @@
+{
+	"name": "MenuButton",
+	"plugin-id": "Sprite",
+	"sid": 136061625415433,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "Function",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 314837653023521
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 282,
+						"height": 303,
+						"originX": 0.5,
+						"originY": 0.7194719471947195,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 2295397,
+						"collisionPoly": {
+							"points": [
+								0.5531914893617021,
+								0.0033003300330033004,
+								0.8794326241134752,
+								0.1782178217821782,
+								1,
+								0.6567656765676567,
+								0.9609929078014184,
+								0.7722772277227723,
+								0.8794326241134752,
+								0.8778877887788779,
+								0.4432624113475177,
+								1,
+								0.1276595744680851,
+								0.933993399339934,
+								0.08156028368794327,
+								0.900990099009901,
+								0.05319148936170213,
+								0.8679867986798679,
+								0.024822695035460994,
+								0.8184818481848185,
+								0.0035460992907801418,
+								0.7458745874587459,
+								0,
+								0.6468646864686468,
+								0.2127659574468085,
+								0.18151815181518152,
+								0.2624113475177305,
+								0.1353135313531353
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 263690902873371,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			},
+			{
+				"frames": [
+					{
+						"width": 159,
+						"height": 165,
+						"originX": 0.5,
+						"originY": 0.793939393939394,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5182608,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 832825445422742,
+				"name": "Old Unc Ver",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

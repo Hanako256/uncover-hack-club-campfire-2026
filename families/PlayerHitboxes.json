@@ -1,0 +1,26 @@
+{
+	"name": "PlayerHitboxes",
+	"plugin-id": "Sprite",
+	"sid": 750428421900834,
+	"instanceVariables": [
+		{
+			"name": "Damage",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 958102908102028
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Fade",
+			"name": "Fade",
+			"sid": 530469295354800
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"Slash",
+		"BasicHitbox"
+	]
+}

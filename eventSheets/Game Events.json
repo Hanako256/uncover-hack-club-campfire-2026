@@ -1,0 +1,3580 @@
+{
+	"name": "Game Events",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Shared Events"
+		},
+		{
+			"eventType": "variable",
+			"name": "PlayerMaxDigSpeed",
+			"type": "number",
+			"initialValue": "300",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": true,
+			"sid": 912900537777549
+		},
+		{
+			"eventType": "variable",
+			"name": "Startingpoint",
+			"type": "number",
+			"initialValue": "0.5",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 543773066144075
+		},
+		{
+			"eventType": "variable",
+			"name": "EncounterNumber",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 424337675279699
+		},
+		{
+			"eventType": "variable",
+			"name": "Enemies",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 263839180140674
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 698555475803106
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "Player",
+					"sid": 873703154383407,
+					"parameters": {
+						"x": "LayoutWidth*Startingpoint"
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 562651353155155,
+					"parameters": {
+						"object-to-create": "Healthbar",
+						"layer": "\"HUD\"",
+						"x": "0",
+						"y": "20",
+						"create-hierarchy": true,
+						"template-name": "\"Base\""
+					}
+				},
+				{
+					"id": "stop",
+					"objectClass": "Audio",
+					"sid": 343324171635199,
+					"parameters": {
+						"tag": "\"MenuMusic\""
+					}
+				}
+			],
+			"sid": 913829499686819,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for",
+							"objectClass": "System",
+							"sid": 104317672680304,
+							"parameters": {
+								"name": "\"\"",
+								"start-index": "0",
+								"end-index": "tokencount(Enemies,\"|\")"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 889818512444257,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 204420570156163,
+									"parameters": {
+										"first-value": "tokenat(Enemies,loopindex,\"|\")",
+										"comparison": 0,
+										"second-value": "\"BasicAnt\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 571233347215810,
+									"parameters": {
+										"object-to-create": "BasicAnt",
+										"layer": "\"Main\"",
+										"x": "RoomZone.X+(RoomZone.Width*random(-0.5,0.5))",
+										"y": "RoomZone.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 537529779704336
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 923359609593733,
+									"parameters": {
+										"first-value": "tokenat(Enemies,loopindex,\"|\")",
+										"comparison": 0,
+										"second-value": "\"SpitterAnt\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 699107848672309,
+									"parameters": {
+										"object-to-create": "SpitterAnt",
+										"layer": "\"Main\"",
+										"x": "RoomZone.X+(RoomZone.Width*random(-0.5,0.5))",
+										"y": "RoomZone.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 165387944790875
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 819855804501688,
+									"parameters": {
+										"first-value": "tokenat(Enemies,loopindex,\"|\")",
+										"comparison": 0,
+										"second-value": "\"Boss\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 616736290908074,
+									"parameters": {
+										"object-to-create": "BossAnt",
+										"layer": "\"Main\"",
+										"x": "RoomZone.X+(RoomZone.Width*random(-0.5,0.5))",
+										"y": "RoomZone.Y-(RoomZone.Height * 0.55)",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 760144128872099
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 677466451867487,
+							"parameters": {
+								"variable": "EncounterNumber",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 759654087827022,
+							"parameters": {
+								"object-to-create": "Text",
+								"layer": "\"Main\"",
+								"x": "Player.X",
+								"y": "Player.Y+150",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "Text",
+							"sid": 286711479604207,
+							"parameters": {
+								"text": "\"Dig towards where the ants are hidden!\n\nAvoid worms!\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Text",
+							"sid": 434524209552249,
+							"parameters": {
+								"instance-variable": "GlowForce",
+								"value": "25"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 949236485631138,
+							"parameters": {
+								"object-to-create": "Text",
+								"layer": "\"Main\"",
+								"x": "RoomZone.X",
+								"y": "RoomZone.Y",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "Text",
+							"sid": 854724894660657,
+							"parameters": {
+								"text": "\"Left Arrow or A to move Left!\nRight Arrow or D to move Right!\nLEFT-CLICK to SLASH them!\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Text",
+							"sid": 837442210597978,
+							"parameters": {
+								"instance-variable": "GlowForce",
+								"value": "25"
+							}
+						}
+					],
+					"sid": 219445587668034
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "repeat",
+							"objectClass": "System",
+							"sid": 949026780967676,
+							"parameters": {
+								"count": "round( (EncounterNumber+5) *random(2,3))"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 395749289121679,
+							"parameters": {
+								"object-to-create": "TurretEnemy",
+								"layer": "\"Main\"",
+								"x": "random(100,LayoutWidth-100)",
+								"y": "random(500,RoomZone.Y-(RoomZone.Height*0.7))",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						}
+					],
+					"sid": 642447524373221
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 856912230429989
+				}
+			],
+			"actions": [
+				{
+					"id": "move-to-bottom",
+					"objectClass": "NextLevelCrack",
+					"sid": 598226276259960
+				},
+				{
+					"id": "set-width",
+					"objectClass": "Healthbar",
+					"sid": 123317899037342,
+					"parameters": {
+						"width": "Self.LeftMargin+(Player.Health*15)"
+					}
+				}
+			],
+			"sid": 419641975248665
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 877478174893500,
+					"parameters": {
+						"object": "SquashAndStretchers"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-size",
+					"objectClass": "SquashAndStretchers",
+					"sid": 525798336719652,
+					"parameters": {
+						"width": "Self.BaseWidth*(1+Self.SquashSine.Value)",
+						"height": "Self.BaseHeight*(1-Self.SquashSine.Value)"
+					}
+				}
+			],
+			"sid": 948136635491564
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "pick-children",
+					"objectClass": "Player",
+					"sid": 335242366739981,
+					"parameters": {
+						"child": "DigParticles",
+						"which": "own"
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "Player",
+					"sid": 666436029484713,
+					"parameters": {
+						"child": "DirectionIndicator",
+						"which": "own"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-angle-toward-position",
+					"objectClass": "DirectionIndicator",
+					"sid": 998066289877864,
+					"parameters": {
+						"x": "RoomZone.X",
+						"y": "RoomZone.Y"
+					}
+				},
+				{
+					"id": "set-default-color",
+					"objectClass": "Player",
+					"sid": 595774431296805,
+					"parameters": {
+						"color": "rgbEx(100 - (90 * Self.InvinTime), 100 - (90 * Self.InvinTime), 100 - (90 * Self.InvinTime))"
+					}
+				}
+			],
+			"sid": 730921754542458,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 114186643109125,
+							"parameters": {
+								"instance-variable": "Mode",
+								"comparison": 0,
+								"value": "\"Dig\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "Player",
+							"sid": 582410468349741,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "enabled"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "Player",
+							"sid": 755792375625360,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "set-solid-collision-filter",
+							"objectClass": "Player",
+							"sid": 907672948099142,
+							"parameters": {
+								"mode": "exclusive",
+								"tags": "\"Wall\""
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "DirectionIndicator",
+							"sid": 532920667352392,
+							"parameters": {
+								"visibility": "visible"
+							}
+						}
+					],
+					"sid": 727573080339823,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-boolean-instance-variable-set",
+									"objectClass": "Player",
+									"sid": 580258311202555,
+									"parameters": {
+										"instance-variable": "Controlled"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-acceleration",
+									"objectClass": "Player",
+									"sid": 932957797905081,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"acceleration": "100"
+									}
+								},
+								{
+									"id": "set-angle",
+									"objectClass": "Player",
+									"sid": 167811321673639,
+									"parameters": {
+										"angle": "angle(RoomZone.X,RoomZone.Y,Self.X,Self.Y)"
+									}
+								},
+								{
+									"id": "set-spraying",
+									"objectClass": "DigParticles",
+									"sid": 359332229658369,
+									"parameters": {
+										"state": "spraying"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 165935692103605,
+									"parameters": {
+										"object-to-create": "StillImage",
+										"layer": "\"Main\"",
+										"x": "Player.X",
+										"y": "Player.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "StillImage",
+									"sid": 214564756074619,
+									"parameters": {
+										"animation": "\"UprootedDirt\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "move-to-bottom",
+									"objectClass": "StillImage",
+									"sid": 144142365248823
+								},
+								{
+									"id": "set-size",
+									"objectClass": "StillImage",
+									"sid": 156169930476746,
+									"parameters": {
+										"width": "100",
+										"height": "100"
+									}
+								}
+							],
+							"sid": 651049313648630,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-animation-speed",
+											"objectClass": "Player",
+											"sid": 481016013680534,
+											"parameters": {
+												"comparison": 0,
+												"number": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "start-animation",
+											"objectClass": "Player",
+											"sid": 456313667034711,
+											"parameters": {
+												"from": "current-frame"
+											}
+										}
+									],
+									"sid": 483159788163181
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 178497748341739
+								},
+								{
+									"id": "mouse-button-is-down",
+									"objectClass": "Mouse",
+									"sid": 243395221787014,
+									"parameters": {
+										"mouse-button": "left"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-acceleration",
+									"objectClass": "Player",
+									"sid": 155971811743376,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"acceleration": "100"
+									}
+								},
+								{
+									"id": "rotate-toward-position",
+									"objectClass": "Player",
+									"sid": 453645519736570,
+									"parameters": {
+										"degrees": "100*dt",
+										"x": "Mouse.X",
+										"y": "Mouse.Y"
+									}
+								},
+								{
+									"id": "set-spraying",
+									"objectClass": "DigParticles",
+									"sid": 354676751444299,
+									"parameters": {
+										"state": "spraying"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 292612892957797,
+									"parameters": {
+										"object-to-create": "StillImage",
+										"layer": "\"Main\"",
+										"x": "Player.X",
+										"y": "Player.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "StillImage",
+									"sid": 387293283271986,
+									"parameters": {
+										"animation": "\"UprootedDirt\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "move-to-bottom",
+									"objectClass": "StillImage",
+									"sid": 541939311266411
+								},
+								{
+									"id": "set-size",
+									"objectClass": "StillImage",
+									"sid": 354243588418809,
+									"parameters": {
+										"width": "100",
+										"height": "100"
+									}
+								}
+							],
+							"sid": 982584013394618,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-animation-speed",
+											"objectClass": "Player",
+											"sid": 950734908839190,
+											"parameters": {
+												"comparison": 0,
+												"number": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "start-animation",
+											"objectClass": "Player",
+											"sid": 447153348938616,
+											"parameters": {
+												"from": "current-frame"
+											}
+										}
+									],
+									"sid": 352816892273006
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 173773987173517
+								}
+							],
+							"actions": [
+								{
+									"id": "set-acceleration",
+									"objectClass": "Player",
+									"sid": 515238863577590,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"acceleration": "0"
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "Player",
+									"sid": 583381368992985,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "0"
+									}
+								},
+								{
+									"id": "rotate-toward-position",
+									"objectClass": "Player",
+									"sid": 852529043283377,
+									"parameters": {
+										"degrees": "200*dt",
+										"x": "Mouse.X",
+										"y": "Mouse.Y"
+									}
+								},
+								{
+									"id": "set-spraying",
+									"objectClass": "DigParticles",
+									"sid": 162075005614309,
+									"parameters": {
+										"state": "not-spraying"
+									}
+								},
+								{
+									"id": "stop-animation",
+									"objectClass": "Player",
+									"sid": 613430278072905
+								}
+							],
+							"sid": 553181055213773,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-animation-speed",
+											"objectClass": "Player",
+											"sid": 325493158574327,
+											"parameters": {
+												"comparison": 4,
+												"number": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "start-animation",
+											"objectClass": "Player",
+											"sid": 302903517970257,
+											"parameters": {
+												"from": "current-frame"
+											}
+										}
+									],
+									"sid": 178665710573634
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-speed",
+									"objectClass": "Player",
+									"sid": 670980632006099,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"comparison": 4,
+										"speed": "PlayerMaxDigSpeed"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-speed",
+									"objectClass": "Player",
+									"sid": 476307535477173,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "PlayerMaxDigSpeed"
+									}
+								}
+							],
+							"sid": 427410414744853
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "Player",
+									"sid": 513085698597553,
+									"parameters": {
+										"object": "RoomZone"
+									}
+								},
+								{
+									"id": "has-tags",
+									"objectClass": "RoomZone",
+									"sid": 737573384276511,
+									"parameters": {
+										"tags": "\"Triggered\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "change-tags",
+									"objectClass": "RoomZone",
+									"sid": 263149248381753,
+									"parameters": {
+										"action": "add",
+										"tags": "\"Triggered\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Player",
+									"sid": 216113270186975,
+									"parameters": {
+										"instance-variable": "Mode",
+										"value": "\"Drop in\""
+									}
+								},
+								{
+									"id": "set-speed",
+									"objectClass": "Player",
+									"sid": 190855072161483,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"speed": "PlayerMaxDigSpeed*1.8"
+									}
+								},
+								{
+									"id": "set-acceleration",
+									"objectClass": "Player",
+									"sid": 322393927282912,
+									"behaviorType": "Bullet",
+									"parameters": {
+										"acceleration": "0"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 187016703785806,
+									"parameters": {
+										"object-to-create": "EpicImpactExplosion",
+										"layer": "\"Main\"",
+										"x": "Player.X",
+										"y": "Player.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 697264831368511
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-tag-playing",
+									"objectClass": "Audio",
+									"sid": 241102406406943,
+									"parameters": {
+										"tag": "\"DigMusic\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "play",
+									"objectClass": "Audio",
+									"sid": 208029635682499,
+									"parameters": {
+										"audio-file": {
+											"path": "13threasonWhy"
+										},
+										"loop": "looping",
+										"volume": "-100",
+										"stereo-pan": "0",
+										"tag-optional": "\"DigMusic\""
+									}
+								},
+								{
+									"id": "fade-volume",
+									"objectClass": "Audio",
+									"sid": 991703724290920,
+									"parameters": {
+										"tag": "\"DigMusic\"",
+										"db": "0",
+										"duration": "1",
+										"ending": "keep-playing"
+									}
+								}
+							],
+							"sid": 888438323115603
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-tag-playing",
+									"objectClass": "Audio",
+									"sid": 496375927036961,
+									"parameters": {
+										"tag": "\"FightMusic\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "fade-volume",
+									"objectClass": "Audio",
+									"sid": 896363582513400,
+									"parameters": {
+										"tag": "\"FightMusic\"",
+										"db": "-100",
+										"duration": "1",
+										"ending": "stop"
+									}
+								}
+							],
+							"sid": 733966102217695
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-animation-playing",
+									"objectClass": "Player",
+									"sid": 454942319514513,
+									"parameters": {
+										"animation": "\"Dig\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "Player",
+									"sid": 709874568002308,
+									"parameters": {
+										"animation": "\"Dig\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 441261963763178
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 521125506084898,
+							"parameters": {
+								"instance-variable": "Mode",
+								"comparison": 0,
+								"value": "\"Drop in\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-spraying",
+							"objectClass": "DigParticles",
+							"sid": 611418097925407,
+							"parameters": {
+								"state": "not-spraying"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 356606441496284,
+							"parameters": {
+								"seconds": "0.3",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "DirectionIndicator",
+							"sid": 560699012921307,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Player",
+							"sid": 957638801478478,
+							"parameters": {
+								"instance-variable": "InvinTime",
+								"value": "0.03"
+							}
+						}
+					],
+					"sid": 708191459780937,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-collision-with-another-object",
+									"objectClass": "Player",
+									"sid": 961623231615153,
+									"parameters": {
+										"object": "Tilemap"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-angle",
+									"objectClass": "Player",
+									"sid": 729928617013663,
+									"parameters": {
+										"angle": "0"
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "Player",
+									"sid": 916354945728372,
+									"parameters": {
+										"animation": "\"Walk\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Player",
+									"sid": 998201257410853,
+									"parameters": {
+										"instance-variable": "Mode",
+										"value": "\"Platform\""
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 126293448258378,
+									"parameters": {
+										"object-to-create": "EpicImpactExplosion",
+										"layer": "\"Main\"",
+										"x": "Player.X",
+										"y": "Player.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 406386056335378,
+									"parameters": {
+										"object-to-create": "BasicHitbox",
+										"layer": "\"Main\"",
+										"x": "Player.X",
+										"y": "Player.Y",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation",
+									"objectClass": "BasicHitbox",
+									"sid": 666966904289212,
+									"parameters": {
+										"animation": "\"Circle\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "BasicHitbox",
+									"sid": 208617092005693,
+									"parameters": {
+										"width": "390",
+										"height": "390"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 777009952879595,
+									"parameters": {
+										"seconds": "0.05",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "BasicHitbox",
+									"sid": 233131444172054
+								}
+							],
+							"sid": 867040920352973,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "Enemies",
+											"sid": 150062621874659,
+											"parameters": {
+												"object": "RoomZone"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-boolean-instvar",
+											"objectClass": "Enemies",
+											"sid": 424961240001914,
+											"parameters": {
+												"instance-variable": "SeesPlayer",
+												"value": "true"
+											}
+										}
+									],
+									"sid": 535713335032554
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-tag-playing",
+									"objectClass": "Audio",
+									"sid": 496048466488722,
+									"parameters": {
+										"tag": "\"DigMusic\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "fade-volume",
+									"objectClass": "Audio",
+									"sid": 499518621583752,
+									"parameters": {
+										"tag": "\"DigMusic\"",
+										"db": "-100",
+										"duration": "1",
+										"ending": "stop"
+									}
+								}
+							],
+							"sid": 687534223236127
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-tag-playing",
+									"objectClass": "Audio",
+									"sid": 375763712830563,
+									"parameters": {
+										"tag": "\"FightMusic\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [],
+							"sid": 399837855372187,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 814682614441191,
+											"parameters": {
+												"first-value": "BossAnt.Count",
+												"comparison": 0,
+												"second-value": "0"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 844152818262822,
+											"parameters": {
+												"audio-file": {
+													"path": "doobily"
+												},
+												"loop": "looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"FightMusic\""
+											}
+										}
+									],
+									"sid": 651400674545740
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 774027358008002
+										}
+									],
+									"actions": [
+										{
+											"id": "play",
+											"objectClass": "Audio",
+											"sid": 205624121272106,
+											"parameters": {
+												"audio-file": {
+													"path": "final"
+												},
+												"loop": "looping",
+												"volume": "0",
+												"stereo-pan": "0",
+												"tag-optional": "\"FightMusic\""
+											}
+										}
+									],
+									"sid": 241074174040656
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 892278486495360,
+							"parameters": {
+								"instance-variable": "Mode",
+								"comparison": 0,
+								"value": "\"Platform\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-enabled",
+							"objectClass": "Player",
+							"sid": 447825829688850,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"state": "disabled"
+							}
+						},
+						{
+							"id": "set-solid-collision-filter",
+							"objectClass": "Player",
+							"sid": 122294973917917,
+							"parameters": {
+								"mode": "exclusive",
+								"tags": "\"\""
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "DirectionIndicator",
+							"sid": 904543010236912,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-enabled",
+							"objectClass": "Player",
+							"sid": 379790046157357,
+							"behaviorType": "Platform",
+							"parameters": {
+								"state": "enabled"
+							}
+						},
+						{
+							"id": "set-spraying",
+							"objectClass": "DigParticles",
+							"sid": 950872643213196,
+							"parameters": {
+								"state": "not-spraying"
+							}
+						}
+					],
+					"sid": 109383373230002,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "Player",
+									"sid": 472510151147757,
+									"parameters": {
+										"object": "Tilemap"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "move-at-angle",
+									"objectClass": "Player",
+									"sid": 570453458192294,
+									"parameters": {
+										"angle": "angle(Self.X,Self.Y,RoomZone.X,RoomZone.Y)",
+										"distance": "1"
+									}
+								}
+							],
+							"sid": 704996712699403
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 748988072359368,
+									"parameters": {
+										"key": 65
+									}
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 327577574526636,
+									"parameters": {
+										"key": 37
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "Player",
+									"sid": 525718394246636,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "left"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "Player",
+									"sid": 587989286462235,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 307418816782322,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 991578502651687,
+									"parameters": {
+										"key": 68
+									}
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 217445248568200,
+									"parameters": {
+										"key": 39
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "Player",
+									"sid": 319441278847496,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "right"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "Player",
+									"sid": 133623033669674,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 803479774593034,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 385175541258489,
+									"parameters": {
+										"key": 87
+									}
+								},
+								{
+									"id": "key-is-down",
+									"objectClass": "Keyboard",
+									"sid": 999863594987286,
+									"parameters": {
+										"key": 38
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "Player",
+									"sid": 617506656683278,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "jump"
+									}
+								}
+							],
+							"sid": 549245387953001,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "mouse-button-is-down",
+									"objectClass": "Mouse",
+									"sid": 814304003358780,
+									"parameters": {
+										"mouse-button": "left"
+									}
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "Player",
+									"sid": 754426367519485,
+									"parameters": {
+										"object": "NextLevelCrack"
+									}
+								},
+								{
+									"id": "pick-nearestfurthest",
+									"objectClass": "NextLevelCrack",
+									"sid": 900705294276397,
+									"parameters": {
+										"which": "nearest",
+										"x": "Player.X",
+										"y": "Player.Y"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "add-to-instvar",
+									"objectClass": "NextLevelCrack",
+									"sid": 517318958732326,
+									"parameters": {
+										"instance-variable": "HoldTime",
+										"value": "dt"
+									}
+								}
+							],
+							"sid": 873030375437061
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 536187541068767,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 375598606602536,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-instance-variable",
+											"objectClass": "Player",
+											"sid": 455819826298547,
+											"parameters": {
+												"instance-variable": "AttackCooldown",
+												"comparison": 3,
+												"value": "0"
+											}
+										},
+										{
+											"id": "is-overlapping-another-object",
+											"objectClass": "Player",
+											"sid": 650783745157020,
+											"parameters": {
+												"object": "NextLevelCrack"
+											},
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 475665439614424,
+											"parameters": {
+												"object-to-create": "Slash",
+												"layer": "\"Main\"",
+												"x": "Player.ImagePointX(\"SlashPoint\")",
+												"y": "Player.ImagePointY(\"SlashPoint\")",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-angle-toward-position",
+											"objectClass": "Slash",
+											"sid": 692953529236858,
+											"parameters": {
+												"x": "Mouse.X",
+												"y": "Mouse.Y"
+											}
+										},
+										{
+											"id": "move-forward",
+											"objectClass": "Slash",
+											"sid": 854608608829417,
+											"parameters": {
+												"distance": "30"
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "Player",
+											"sid": 475456285300408,
+											"parameters": {
+												"instance-variable": "AttackCooldown",
+												"value": "0.3"
+											}
+										}
+									],
+									"sid": 621015114699349
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 686118806761577,
+							"parameters": {
+								"instance-variable": "AttackCooldown",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "Player",
+							"sid": 813100469405404,
+							"parameters": {
+								"instance-variable": "AttackCooldown",
+								"value": "dt"
+							}
+						}
+					],
+					"sid": 856265633370272
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-overlapping-another-object",
+							"objectClass": "Player",
+							"sid": 780605223289231,
+							"parameters": {
+								"object": "Enemies"
+							}
+						},
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 160624274971467,
+							"parameters": {
+								"instance-variable": "InvinTime",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "Player",
+							"sid": 569614314056370,
+							"parameters": {
+								"instance-variable": "Health",
+								"value": "Enemies.Damage"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Player",
+							"sid": 518485222849765,
+							"parameters": {
+								"instance-variable": "InvinTime",
+								"value": "1"
+							}
+						},
+						{
+							"id": "shake",
+							"objectClass": "Player",
+							"sid": 113872834777206,
+							"behaviorType": "ScrollTo",
+							"parameters": {
+								"magnitude": "15",
+								"duration": "0.2",
+								"mode": "reducing-magnitude"
+							}
+						}
+					],
+					"sid": 430769622618364
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 398217344848121,
+							"parameters": {
+								"instance-variable": "InvinTime",
+								"comparison": 4,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "Player",
+							"sid": 799660561994018,
+							"parameters": {
+								"instance-variable": "InvinTime",
+								"value": "dt"
+							}
+						}
+					],
+					"sid": 501501736226887
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 154478335904627,
+							"parameters": {
+								"instance-variable": "Health",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 521230244754112,
+							"parameters": {
+								"layout": "Deathscreen"
+							}
+						}
+					],
+					"sid": 121069303357455
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "RoomZone",
+					"sid": 889097827827038,
+					"parameters": {
+						"object": "StillImage"
+					}
+				},
+				{
+					"id": "is-animation-playing",
+					"objectClass": "StillImage",
+					"sid": 544413020401261,
+					"parameters": {
+						"animation": "\"UprootedDirt\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "StillImage",
+					"sid": 268854973402736
+				}
+			],
+			"sid": 507051553066921
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "SquashAndStretchers",
+					"sid": 328362465118154
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "SquashAndStretchers",
+					"sid": 918969819131654,
+					"parameters": {
+						"instance-variable": "BaseWidth",
+						"value": "Self.Width"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "SquashAndStretchers",
+					"sid": 311068059594525,
+					"parameters": {
+						"instance-variable": "BaseHeight",
+						"value": "Self.Height"
+					}
+				}
+			],
+			"sid": 504445434665067
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 492335936251650,
+					"parameters": {
+						"object": "BasicAnt"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 569426952880808,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "BasicAnt",
+							"sid": 265024798824395,
+							"parameters": {
+								"instance-variable": "SeesPlayer"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 994541598045811,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "BasicAnt",
+									"sid": 142146502539709,
+									"parameters": {
+										"comparison": 2,
+										"x-co-ordinate": "Player.X-20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "BasicAnt",
+									"sid": 419194061765582,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "right"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "BasicAnt",
+									"sid": 540795206668137,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 914587682632081
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "BasicAnt",
+									"sid": 700878545568246,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "Player.X+20"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "BasicAnt",
+									"sid": 801574430048502,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "left"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "BasicAnt",
+									"sid": 325182483165599,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 137358146227131
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "BasicAnt",
+									"sid": 471137863152975,
+									"parameters": {
+										"comparison": 4,
+										"y-co-ordinate": "Player.Y+80"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "BasicAnt",
+									"sid": 610103057765560,
+									"parameters": {
+										"comparison": 2,
+										"x-co-ordinate": "Player.X+160"
+									}
+								},
+								{
+									"id": "compare-x",
+									"objectClass": "BasicAnt",
+									"sid": 956731418674029,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "Player.X-160"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "BasicAnt",
+									"sid": 442759029467634,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "jump"
+									}
+								}
+							],
+							"sid": 620065121630334
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 247616458116444,
+					"parameters": {
+						"object": "SpitterAnt"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 356109305017246,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "SpitterAnt",
+							"sid": 241140931009738,
+							"parameters": {
+								"instance-variable": "SeesPlayer"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 868834311612524,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "SpitterAnt",
+									"sid": 705596045211831,
+									"parameters": {
+										"comparison": 2,
+										"x-co-ordinate": "Player.X-200"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "SpitterAnt",
+									"sid": 487001113845987,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "right"
+									}
+								}
+							],
+							"sid": 256439706101981
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "SpitterAnt",
+									"sid": 301600814088664,
+									"parameters": {
+										"comparison": 2,
+										"x-co-ordinate": "Player.X"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "SpitterAnt",
+									"sid": 308890931927371,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 532488696918521
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "SpitterAnt",
+									"sid": 847989802332914,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "Player.X+200"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "SpitterAnt",
+									"sid": 615211900324486,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "left"
+									}
+								}
+							],
+							"sid": 379907707336855
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-x",
+									"objectClass": "SpitterAnt",
+									"sid": 636173338776264,
+									"parameters": {
+										"comparison": 4,
+										"x-co-ordinate": "Player.X"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-mirrored",
+									"objectClass": "SpitterAnt",
+									"sid": 227214386685354,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 197850265898117
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-timer-running",
+									"objectClass": "SpitterAnt",
+									"sid": 657803944922250,
+									"behaviorType": "Timer",
+									"parameters": {
+										"tag": "\"Spit\""
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "start-timer",
+									"objectClass": "SpitterAnt",
+									"sid": 245643668881365,
+									"behaviorType": "Timer",
+									"parameters": {
+										"duration": "random(1.5,2.5)",
+										"type": "once",
+										"tag": "\"Spit\""
+									}
+								}
+							],
+							"sid": 442358805785165
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "SpitterAnt",
+					"sid": 123145055582323,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"Spit\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 642755894145178,
+					"parameters": {
+						"object-to-create": "SpitProjectile",
+						"layer": "\"Main\"",
+						"x": "SpitterAnt.ImagePointX(\"SpitPoint\")",
+						"y": "SpitterAnt.ImagePointY(\"SpitPoint\")",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "move-to-object",
+					"objectClass": "SpitProjectile",
+					"sid": 162483502099419,
+					"parameters": {
+						"where": "behind",
+						"object": "SpitterAnt"
+					}
+				},
+				{
+					"id": "set-angle-of-motion",
+					"objectClass": "SpitProjectile",
+					"sid": 526349563032634,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"angle": "angle(Self.X,0,Player.X,0)"
+					}
+				}
+			],
+			"sid": 602343652440959
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 459422534994157,
+					"parameters": {
+						"object": "Enemies"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 777476526690422,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Enemies",
+							"sid": 245522053903711,
+							"parameters": {
+								"instance-variable": "Health",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "start-fade",
+							"objectClass": "Enemies",
+							"sid": 762563426828596,
+							"behaviorType": "Fade"
+						}
+					],
+					"sid": 708640099065209
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "Enemies",
+							"sid": 428450216789743,
+							"parameters": {
+								"object": "PlayerHitboxes"
+							}
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "Enemies",
+							"sid": 584086450261594,
+							"parameters": {
+								"instance-variable": "Damagable"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-instvar",
+							"objectClass": "Enemies",
+							"sid": 543756638537830,
+							"parameters": {
+								"instance-variable": "Health",
+								"value": "PlayerHitboxes.Damage"
+							}
+						},
+						{
+							"id": "instance-signal",
+							"objectClass": "Enemies",
+							"sid": 577826500494477,
+							"parameters": {
+								"tag": "\"Hit\""
+							}
+						}
+					],
+					"sid": 708944631919101
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-instance-signal",
+					"objectClass": "BasicAnt",
+					"sid": 487357233735412,
+					"parameters": {
+						"tag": "\"Hit\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-vector-y",
+					"objectClass": "BasicAnt",
+					"sid": 140591309699678,
+					"behaviorType": "Platform",
+					"parameters": {
+						"vector-y": "random(1,1.4) * -300"
+					}
+				}
+			],
+			"sid": 605382277708451,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "BasicAnt",
+							"sid": 837645604098313,
+							"parameters": {
+								"comparison": 2,
+								"x-co-ordinate": "Player.X"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-vector-x",
+							"objectClass": "BasicAnt",
+							"sid": 951266940837789,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "Self.Platform.VectorX - ( random(1,1.4) * 220 )"
+							}
+						}
+					],
+					"sid": 268607225122066
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "BasicAnt",
+							"sid": 144762767879305,
+							"parameters": {
+								"comparison": 4,
+								"x-co-ordinate": "Player.X"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-vector-x",
+							"objectClass": "BasicAnt",
+							"sid": 602853342098573,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "Self.Platform.VectorX + ( random(1,1.4) * 220 )"
+							}
+						}
+					],
+					"sid": 969865332061932
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-instance-signal",
+					"objectClass": "SpitterAnt",
+					"sid": 471000472438423,
+					"parameters": {
+						"tag": "\"Hit\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-vector-y",
+					"objectClass": "SpitterAnt",
+					"sid": 621546063624810,
+					"behaviorType": "Platform",
+					"parameters": {
+						"vector-y": "random(1,1.4) * - 170"
+					}
+				}
+			],
+			"sid": 984365208073290,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "SpitterAnt",
+							"sid": 680998304725694,
+							"parameters": {
+								"comparison": 2,
+								"x-co-ordinate": "Player.X"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-vector-x",
+							"objectClass": "SpitterAnt",
+							"sid": 600190615112175,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "Self.Platform.VectorX - ( random(1,1.4) * 350 )"
+							}
+						}
+					],
+					"sid": 546757544633329
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-x",
+							"objectClass": "SpitterAnt",
+							"sid": 654145028286687,
+							"parameters": {
+								"comparison": 4,
+								"x-co-ordinate": "Player.X"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-vector-x",
+							"objectClass": "SpitterAnt",
+							"sid": 454366882865730,
+							"behaviorType": "Platform",
+							"parameters": {
+								"vector-x": "Self.Platform.VectorX + ( random(1,1.4) * 350)"
+							}
+						}
+					],
+					"sid": 899064497401875
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "has-tags",
+					"objectClass": "RoomZone",
+					"sid": 951140172293710,
+					"parameters": {
+						"tags": "\"Triggered\""
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 662643532161231,
+					"parameters": {
+						"first-value": "BasicAnt.Count",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 833123085099580,
+					"parameters": {
+						"first-value": "SpitterAnt.Count",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 955527304009330,
+					"parameters": {
+						"first-value": "BossAnt.Count",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				},
+				{
+					"id": "compare-two-values",
+					"objectClass": "System",
+					"sid": 512066398511371,
+					"parameters": {
+						"first-value": "NextLevelCrack.Count",
+						"comparison": 0,
+						"second-value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "shake",
+					"objectClass": "Player",
+					"sid": 942529924975344,
+					"behaviorType": "ScrollTo",
+					"parameters": {
+						"magnitude": "60",
+						"duration": "0.4",
+						"mode": "reducing-magnitude"
+					}
+				}
+			],
+			"sid": 240963516598576,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 437611039750213,
+							"parameters": {
+								"variable": "EncounterNumber",
+								"comparison": 5,
+								"value": "9"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 230663635982387,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "repeat",
+									"objectClass": "System",
+									"sid": 736323674100475,
+									"parameters": {
+										"count": "round(random(2,3))"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 163442890397153,
+									"parameters": {
+										"object-to-create": "NextLevelCrack",
+										"layer": "\"Main\"",
+										"x": "RoomZone.X+(RoomZone.Width * random(-0.4,0.4))",
+										"y": "RoomZone.Y+(RoomZone.Height/2)",
+										"create-hierarchy": true,
+										"template-name": "\"Base\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "NextLevelCrack",
+									"sid": 480294552884799,
+									"parameters": {
+										"instance-variable": "Enemies",
+										"value": "Functions.SetEnemies(EncounterNumber)"
+									}
+								}
+							],
+							"sid": 802262591884476,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for",
+											"objectClass": "System",
+											"sid": 205865639791988,
+											"parameters": {
+												"name": "\"\"",
+												"start-index": "0",
+												"end-index": "tokencount(NextLevelCrack.Enemies,\"|\")"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 788168780435458,
+											"parameters": {
+												"object-to-create": "EnemyPng",
+												"layer": "\"Main\"",
+												"x": "NextLevelCrack.X + ( ( (loopindex % 3) - 1) * ( 30 ))",
+												"y": "NextLevelCrack.Y + (floor(loopindex/3) * 50)",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-animation",
+											"objectClass": "EnemyPng",
+											"sid": 711021424414119,
+											"parameters": {
+												"animation": "tokenat(NextLevelCrack.Enemies,loopindex,\"|\")",
+												"from": "beginning"
+											}
+										},
+										{
+											"id": "add-child",
+											"objectClass": "NextLevelCrack",
+											"sid": 875182594450831,
+											"parameters": {
+												"child": "EnemyPng",
+												"transform-x": true,
+												"transform-y": true,
+												"transform-w": true,
+												"transform-h": true,
+												"transform-a": true,
+												"transform-o": false,
+												"transform-z-elevation": true,
+												"transform-visibility": false,
+												"destroy-with-parent": false
+											}
+										}
+									],
+									"sid": 954861022852589
+								}
+							]
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 754961328266752
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 112482056518343,
+							"parameters": {
+								"object-to-create": "NextLevelCrack",
+								"layer": "\"Main\"",
+								"x": "RoomZone.X",
+								"y": "RoomZone.Y+(RoomZone.Height/2)",
+								"create-hierarchy": true,
+								"template-name": "\"Base\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "NextLevelCrack",
+							"sid": 607785301847641,
+							"parameters": {
+								"instance-variable": "Enemies",
+								"value": "\"Boss\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 479868565699886,
+							"parameters": {
+								"object-to-create": "EnemyPng",
+								"layer": "\"Main\"",
+								"x": "NextLevelCrack.X + ( ( (loopindex % 3) - 1) * ( 30 ))",
+								"y": "NextLevelCrack.Y + (floor(loopindex/3) * 50)",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "EnemyPng",
+							"sid": 562485188260120,
+							"parameters": {
+								"animation": "\"Boss\"",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "add-child",
+							"objectClass": "NextLevelCrack",
+							"sid": 947333399379004,
+							"parameters": {
+								"child": "EnemyPng",
+								"transform-x": true,
+								"transform-y": true,
+								"transform-w": true,
+								"transform-h": true,
+								"transform-a": true,
+								"transform-o": false,
+								"transform-z-elevation": true,
+								"transform-visibility": false,
+								"destroy-with-parent": false
+							}
+						}
+					],
+					"sid": 943682037467411
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 498689944859896,
+							"parameters": {
+								"variable": "EncounterNumber",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 128410069255298,
+							"parameters": {
+								"object-to-create": "Text",
+								"layer": "\"Main\"",
+								"x": "RoomZone.X",
+								"y": "RoomZone.Y+(RoomZone.Height*0.7)",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "Text",
+							"sid": 819165854569475,
+							"parameters": {
+								"instance-variable": "GlowForce",
+								"value": "25"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "Text",
+							"sid": 805842650513281,
+							"parameters": {
+								"text": "\"Hold LEFT-CLICK while standing over a crack to DIG!\""
+							}
+						}
+					],
+					"sid": 495938040270150
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "NextLevelCrack",
+					"sid": 324985140518670,
+					"parameters": {
+						"object": "NextLevelCrack"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-x",
+					"objectClass": "NextLevelCrack",
+					"sid": 993531341116850,
+					"parameters": {
+						"x": "RoomZone.X+(RoomZone.Width * random(-0.4,0.4))"
+					}
+				}
+			],
+			"sid": 677874235808314
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 970081103922736,
+					"parameters": {
+						"object": "NextLevelCrack"
+					}
+				},
+				{
+					"id": "pick-children",
+					"objectClass": "NextLevelCrack",
+					"sid": 338851415149797,
+					"parameters": {
+						"child": "NextLevelCrackGlow",
+						"which": "own"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-effect-parameter",
+					"objectClass": "NextLevelCrackGlow",
+					"sid": 947609986697001,
+					"parameters": {
+						"effect": "\"GlowHorizontal\"",
+						"parameter-index": "0",
+						"value": "500*(NextLevelCrack.HoldTime)"
+					}
+				},
+				{
+					"id": "move-to-object",
+					"objectClass": "NextLevelCrackGlow",
+					"sid": 686361557370025,
+					"parameters": {
+						"where": "behind",
+						"object": "NextLevelCrack"
+					}
+				}
+			],
+			"sid": 209490365692090,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "Player",
+							"sid": 727506738789939,
+							"parameters": {
+								"instance-variable": "Mode",
+								"comparison": 0,
+								"value": "\"Platform\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 590926652408735,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "mouse-button-is-down",
+									"objectClass": "Mouse",
+									"sid": 337924297765033,
+									"parameters": {
+										"mouse-button": "left"
+									},
+									"isInverted": true
+								},
+								{
+									"id": "is-overlapping-another-object",
+									"objectClass": "NextLevelCrack",
+									"sid": 919985585554847,
+									"disabled": true,
+									"parameters": {
+										"object": "Player"
+									},
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "NextLevelCrack",
+									"sid": 236556313015521,
+									"parameters": {
+										"instance-variable": "HoldTime",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 852768444095495,
+							"isOrBlock": true
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "NextLevelCrack",
+									"sid": 444165412764970,
+									"parameters": {
+										"instance-variable": "HoldTime",
+										"comparison": 4,
+										"value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-instvar-value",
+									"objectClass": "Player",
+									"sid": 268577681582883,
+									"parameters": {
+										"instance-variable": "Mode",
+										"value": "\"Dig\""
+									}
+								},
+								{
+									"id": "set-boolean-instvar",
+									"objectClass": "Player",
+									"sid": 716626504198341,
+									"parameters": {
+										"instance-variable": "Controlled",
+										"value": "false"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 321498968344403,
+									"parameters": {
+										"variable": "Startingpoint",
+										"value": "0.5 - ( (NextLevelCrack.X-RoomZone.X) / RoomZone.Width )"
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 303005789258644,
+									"parameters": {
+										"seconds": "0.2",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 941446343822319,
+									"parameters": {
+										"object-to-create": "Fader",
+										"layer": "\"Overlay\"",
+										"x": "ViewportMidX(\"Overlay\")",
+										"y": "ViewportMidY(\"Overlay\")",
+										"create-hierarchy": false,
+										"template-name": "\"FadeIn\""
+									}
+								},
+								{
+									"id": "wait",
+									"objectClass": "System",
+									"sid": 997479994272921,
+									"parameters": {
+										"seconds": "Fader.Fade.FadeInTime*1.25",
+										"use-timescale": true
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 435507595926019,
+									"parameters": {
+										"variable": "EncounterNumber",
+										"value": "1"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 920003008841167,
+									"parameters": {
+										"variable": "Enemies",
+										"value": "NextLevelCrack.Enemies"
+									}
+								},
+								{
+									"id": "go-to-layout",
+									"objectClass": "System",
+									"sid": 921423297737845,
+									"parameters": {
+										"layout": "Game"
+									}
+								}
+							],
+							"sid": 653915390448646
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-instance-variable",
+									"objectClass": "NextLevelCrack",
+									"sid": 987200778968091,
+									"parameters": {
+										"instance-variable": "HoldTime",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-visible",
+									"objectClass": "NextLevelCrackGlow",
+									"sid": 194844106376175,
+									"parameters": {
+										"visibility": "visible"
+									}
+								}
+							],
+							"sid": 831977786727280
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 171928800349711
+								}
+							],
+							"actions": [
+								{
+									"id": "set-visible",
+									"objectClass": "NextLevelCrackGlow",
+									"sid": 972913574467234,
+									"parameters": {
+										"visibility": "invisible"
+									}
+								}
+							],
+							"sid": 376620862953961
+						}
+					]
+				}
+			]
+		},
+		{
+			"functionName": "SetEnemies",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "string",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Points",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 660510357879982
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 626199835331558,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "Result",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 717314293802542
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 949766148109212,
+							"parameters": {
+								"variable": "Result",
+								"value": "Functions.AddEnemy(Points,\"BasicAnt\")"
+							}
+						}
+					],
+					"sid": 952540745391461,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 889778269057142,
+									"parameters": {
+										"object": "NextLevelCrack",
+										"expression": "NextLevelCrack.Enemies",
+										"comparison": 0,
+										"value": "Result"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 173941731718241,
+									"parameters": {
+										"value": "Functions.SetEnemies(Points)"
+									}
+								}
+							],
+							"sid": 236389135446255
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 880683218289461
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 456549536412574,
+									"parameters": {
+										"value": "Result"
+									}
+								}
+							],
+							"sid": 689409798708366
+						}
+					]
+				}
+			]
+		},
+		{
+			"functionName": "AddEnemy",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "string",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "Points",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 752621317766133
+				},
+				{
+					"name": "Input",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 561534851904624
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 959756815382748,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "Result",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 256244017537815
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 217353393181825,
+							"parameters": {
+								"variable": "Points",
+								"comparison": 5,
+								"value": "2"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 829358454682497,
+							"parameters": {
+								"first-value": "Functions.RandomChance(2)",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 928089062538251,
+							"parameters": {
+								"variable": "Result",
+								"value": "Input&\"|SpitterAnt\""
+							}
+						},
+						{
+							"id": "subtract-from-eventvar",
+							"objectClass": "System",
+							"sid": 316325018788732,
+							"parameters": {
+								"variable": "Points",
+								"value": "2"
+							}
+						}
+					],
+					"sid": 937414151117062,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 943906636926429,
+									"parameters": {
+										"variable": "Points",
+										"comparison": 4,
+										"value": "0.01"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 398343465282883,
+									"parameters": {
+										"value": "Functions.AddEnemy(Points,Result)"
+									}
+								}
+							],
+							"sid": 454718075035525
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 942133592295039
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 573995197951406,
+									"parameters": {
+										"value": "Result"
+									}
+								}
+							],
+							"sid": 180779742605123
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 517296989143823
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 313524673888793,
+							"parameters": {
+								"variable": "Result",
+								"value": "Input&\"|BasicAnt\""
+							}
+						},
+						{
+							"id": "subtract-from-eventvar",
+							"objectClass": "System",
+							"sid": 798114026278170,
+							"parameters": {
+								"variable": "Points",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 727365794813688,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 215408263766978,
+									"parameters": {
+										"variable": "Points",
+										"comparison": 4,
+										"value": "0.01"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 705289284803420,
+									"parameters": {
+										"value": "Functions.AddEnemy(Points,Result)"
+									}
+								}
+							],
+							"sid": 290699372191839
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 708155292425504
+								}
+							],
+							"actions": [
+								{
+									"id": "set-function-return-value",
+									"objectClass": "Functions",
+									"sid": 858750904715136,
+									"parameters": {
+										"value": "Result"
+									}
+								}
+							],
+							"sid": 682023127267860
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "SpitProjectile",
+					"sid": 397795076053680,
+					"parameters": {
+						"object": "Tilemap"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "SpitProjectile",
+					"sid": 842649222037424
+				}
+			],
+			"sid": 548624250385809
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 993382558822465,
+					"parameters": {
+						"object": "TurretEnemy"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "Player",
+					"sid": 399571084371522,
+					"parameters": {
+						"instance-variable": "Mode",
+						"comparison": 0,
+						"value": "\"Dig\""
+					}
+				}
+			],
+			"actions": [],
+			"sid": 995917508386948,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-timer-running",
+							"objectClass": "TurretEnemy",
+							"sid": 484118643857362,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"Fire\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "start-timer",
+							"objectClass": "TurretEnemy",
+							"sid": 483480433526723,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "random(2,4)",
+								"type": "once",
+								"tag": "\"Fire\""
+							}
+						}
+					],
+					"sid": 162518292680145
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "TurretEnemy",
+					"sid": 529157054494655,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"Fire\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 829538903547700,
+					"parameters": {
+						"object-to-create": "WormEnemy",
+						"layer": "\"Main\"",
+						"x": "TurretEnemy.X",
+						"y": "TurretEnemy.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "move-to-object",
+					"objectClass": "WormEnemy",
+					"sid": 530855117060345,
+					"parameters": {
+						"where": "behind",
+						"object": "TurretEnemy"
+					}
+				},
+				{
+					"id": "set-angle-toward-position",
+					"objectClass": "WormEnemy",
+					"sid": 887003880713689,
+					"parameters": {
+						"x": "Player.X",
+						"y": "Player.Y"
+					}
+				}
+			],
+			"sid": 120876039377456
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-destroyed",
+					"objectClass": "BossAnt",
+					"sid": 480172280279012
+				}
+			],
+			"actions": [
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 984865639905758,
+					"parameters": {
+						"layout": "Winscreen"
+					}
+				}
+			],
+			"sid": 217989224093135
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "for-each",
+					"objectClass": "System",
+					"sid": 942164760214288,
+					"parameters": {
+						"object": "BossAnt"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 104884382732660,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-timer-running",
+							"objectClass": "BossAnt",
+							"sid": 735333295067871,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"Move\""
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"id": "start-timer",
+							"objectClass": "BossAnt",
+							"sid": 260069009729076,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "random(3,5)",
+								"type": "once",
+								"tag": "\"Move\""
+							}
+						}
+					],
+					"sid": 583990576081870
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "is-timer-running",
+							"objectClass": "BossAnt",
+							"sid": 693401880832906,
+							"behaviorType": "Timer",
+							"parameters": {
+								"tag": "\"Shoot\""
+							},
+							"isInverted": true
+						},
+						{
+							"id": "is-boolean-instance-variable-set",
+							"objectClass": "BossAnt",
+							"sid": 301789453256162,
+							"parameters": {
+								"instance-variable": "SeesPlayer"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "start-timer",
+							"objectClass": "BossAnt",
+							"sid": 313025177768128,
+							"behaviorType": "Timer",
+							"parameters": {
+								"duration": "random(1,3)",
+								"type": "once",
+								"tag": "\"Shoot\""
+							}
+						}
+					],
+					"sid": 187069641423272
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "BossAnt",
+					"sid": 942432087434966,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"Move\""
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "move-to-position",
+					"objectClass": "BossAnt",
+					"sid": 424342555840495,
+					"behaviorType": "MoveTo",
+					"parameters": {
+						"x": "RoomZone.X+(random(-0.4,0.4) * RoomZone.Width)",
+						"y": "Self.Y",
+						"mode": "direct"
+					}
+				}
+			],
+			"sid": 569852647752701
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-timer",
+					"objectClass": "BossAnt",
+					"sid": 647581979184436,
+					"behaviorType": "Timer",
+					"parameters": {
+						"tag": "\"Shoot\""
+					}
+				},
+				{
+					"id": "for",
+					"objectClass": "System",
+					"sid": 593468797604002,
+					"parameters": {
+						"name": "\"\"",
+						"start-index": "-1",
+						"end-index": "1"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 942131121380829,
+					"parameters": {
+						"object-to-create": "SpitProjectile",
+						"layer": "\"Main\"",
+						"x": "BossAnt.ImagePointX(\"SpitPoint\")",
+						"y": "BossAnt.ImagePointY(\"SpitPoint\")",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "move-to-object",
+					"objectClass": "SpitProjectile",
+					"sid": 487440158690907,
+					"parameters": {
+						"where": "behind",
+						"object": "BossAnt"
+					}
+				},
+				{
+					"id": "set-angle-of-motion",
+					"objectClass": "SpitProjectile",
+					"sid": 954222413577241,
+					"behaviorType": "Bullet",
+					"parameters": {
+						"angle": "angle(Self.X,Self.Y,Player.X,Player.Y) + (loopindex*20) + random(-6,6)"
+					}
+				}
+			],
+			"sid": 684506772187227
+		}
+	],
+	"sid": 850387961975770
+}

@@ -1,0 +1,75 @@
+{
+	"name": "NextLevelCrackGlow",
+	"plugin-id": "Sprite",
+	"sid": 253539171971429,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "HoldTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 600243562916973
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "glowhorizontal",
+			"name": "GlowHorizontal"
+		}
+	],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 168,
+						"height": 117,
+						"originX": 0.5,
+						"originY": 0.008547008547008548,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 8749578,
+						"collisionPoly": {
+							"points": [
+								0.375,
+								0,
+								0.7559523809523809,
+								0,
+								0.8630952380952381,
+								0.13675213675213677,
+								0.9880952380952381,
+								0.4188034188034188,
+								0.9523809523809523,
+								0.9487179487179487,
+								0.7976190476190477,
+								0.9914529914529915,
+								0.3869047619047619,
+								0.9572649572649573,
+								0.017857142857142856,
+								0.2222222222222222,
+								0.30952380952380953,
+								0.017094017094017096
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 903565448822478,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

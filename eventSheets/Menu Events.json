@@ -1,0 +1,262 @@
+{
+	"name": "Menu Events",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Shared Events"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 394346616931920
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 701537759507266,
+					"parameters": {
+						"object-to-create": "Text",
+						"layer": "\"Main\"",
+						"x": "427",
+						"y": "120",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "Text",
+					"sid": 374473100588770,
+					"parameters": {
+						"width": "1000",
+						"height": "1000"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "Text",
+					"sid": 375090913054077,
+					"parameters": {
+						"text": "\"A secret evil ant civilization lives underground.\r\n\r\nYour mission is to dig down and fight them.\r\n\r\nNine levels down is where their leader is found.\""
+					}
+				},
+				{
+					"id": "set-font-color",
+					"objectClass": "Text",
+					"sid": 287743003506245,
+					"parameters": {
+						"color": "rgbEx(0, 0, 0)"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "Text",
+					"sid": 379220983435534,
+					"parameters": {
+						"instance-variable": "GlowForce",
+						"value": "30"
+					}
+				}
+			],
+			"sid": 863286039530481
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 292074351751472
+				}
+			],
+			"actions": [],
+			"sid": 518123200993138
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-created",
+					"objectClass": "MenuButton",
+					"sid": 408383018931054
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 614898949623247,
+					"parameters": {
+						"object-to-create": "Text",
+						"layer": "MenuButton.LayerName",
+						"x": "MenuButton.X",
+						"y": "MenuButton.Y",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "Text",
+					"sid": 571186860269189,
+					"parameters": {
+						"text": "MenuButton.Function"
+					}
+				},
+				{
+					"id": "set-font-size",
+					"objectClass": "Text",
+					"sid": 483934003325350,
+					"parameters": {
+						"size-pt": "20"
+					}
+				}
+			],
+			"sid": 870997632362864
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 298842830688029,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "MenuButton"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 125004027977906,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "MenuButton",
+							"sid": 271197163422144,
+							"parameters": {
+								"instance-variable": "Function",
+								"comparison": 0,
+								"value": "\"Play\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 890503279077841,
+							"parameters": {
+								"object-to-create": "Fader",
+								"layer": "\"Overlay\"",
+								"x": "ViewportMidX(\"Overlay\")",
+								"y": "ViewportMidY(\"Overlay\")",
+								"create-hierarchy": false,
+								"template-name": "\"FadeIn\""
+							}
+						},
+						{
+							"id": "fade-volume",
+							"objectClass": "Audio",
+							"sid": 675594763958067,
+							"parameters": {
+								"tag": "\"MenuMusic\"",
+								"db": "-100",
+								"duration": "Fader.Fade.FadeInTime*1.1",
+								"ending": "stop"
+							}
+						},
+						{
+							"id": "wait",
+							"objectClass": "System",
+							"sid": 290787291672025,
+							"parameters": {
+								"seconds": "Fader.Fade.FadeInTime*1.25",
+								"use-timescale": true
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 969757380372337,
+							"parameters": {
+								"variable": "EncounterNumber",
+								"value": "1"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 628968962892604,
+							"parameters": {
+								"variable": "Enemies",
+								"value": "\"BasicAnt|BasicAnt\""
+							}
+						},
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 620382465551336,
+							"parameters": {
+								"layout": "Game"
+							}
+						}
+					],
+					"sid": 442706937654934
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-tag-playing",
+					"objectClass": "Audio",
+					"sid": 931416423323597,
+					"parameters": {
+						"tag": "\"MenuMusic\""
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "play",
+					"objectClass": "Audio",
+					"sid": 342832291761778,
+					"parameters": {
+						"audio-file": {
+							"path": "demongo"
+						},
+						"loop": "looping",
+						"volume": "-100",
+						"stereo-pan": "0",
+						"tag-optional": "\"MenuMusic\""
+					}
+				},
+				{
+					"id": "fade-volume",
+					"objectClass": "Audio",
+					"sid": 271902726424849,
+					"parameters": {
+						"tag": "\"MenuMusic\"",
+						"db": "0",
+						"duration": "1",
+						"ending": "keep-playing"
+					}
+				}
+			],
+			"sid": 469287375678597
+		}
+	],
+	"sid": 825356070341757
+}

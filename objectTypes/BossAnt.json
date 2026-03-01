@@ -1,0 +1,82 @@
+{
+	"name": "BossAnt",
+	"plugin-id": "Sprite",
+	"sid": 545808063911525,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "MoveTo",
+			"name": "MoveTo",
+			"sid": 536973218184677
+		},
+		{
+			"behaviorId": "Timer",
+			"name": "Timer",
+			"sid": 684829250347232
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 177,
+						"height": 126,
+						"originX": 0.7175141242937854,
+						"originY": 0.007936507936507936,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3676840,
+						"collisionPoly": {
+							"points": [
+								0.4858757062146893,
+								0.007936507936507936,
+								0.903954802259887,
+								0.015873015873015872,
+								0.9943502824858758,
+								0.3253968253968254,
+								0.8926553672316384,
+								0.8015873015873016,
+								0.3559322033898305,
+								0.9920634920634921,
+								0.06779661016949153,
+								0.9285714285714286,
+								0.03389830508474576,
+								0.8809523809523809,
+								0.005649717514124294,
+								0.8015873015873016,
+								0.005649717514124294,
+								0.746031746031746,
+								0.022598870056497175,
+								0.6587301587301587
+							]
+						},
+						"useCollisionPoly": true,
+						"imagePoints": [
+							{
+								"name": "SpitPoint",
+								"x": 0.096045197740113,
+								"y": 0.7936507936507936
+							}
+						],
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 906865429690861,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

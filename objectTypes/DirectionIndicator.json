@@ -1,0 +1,52 @@
+{
+	"name": "DirectionIndicator",
+	"plugin-id": "Sprite",
+	"sid": 599640663348063,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 178,
+						"height": 202,
+						"originX": -0.7191011235955056,
+						"originY": 0.4752475247524752,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3011994,
+						"collisionPoly": {
+							"points": [
+								0.46629213483146065,
+								1,
+								0,
+								1,
+								0,
+								0,
+								0.46629213483146065,
+								0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 382845852761327,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

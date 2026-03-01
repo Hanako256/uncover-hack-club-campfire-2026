@@ -1,0 +1,57 @@
+{
+	"name": "Enemies",
+	"plugin-id": "Sprite",
+	"sid": 107584109872339,
+	"instanceVariables": [
+		{
+			"name": "Damage",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 790927790419997
+		},
+		{
+			"name": "InvinTime",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 557201450704444
+		},
+		{
+			"name": "Health",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 173776822356428
+		},
+		{
+			"name": "SeesPlayer",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 702991686682104
+		},
+		{
+			"name": "Damagable",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 193245861897955
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Fade",
+			"name": "Fade",
+			"sid": 909466193691663
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"BasicAnt",
+		"SpitterAnt",
+		"SpitProjectile",
+		"WormEnemy",
+		"BossAnt"
+	]
+}

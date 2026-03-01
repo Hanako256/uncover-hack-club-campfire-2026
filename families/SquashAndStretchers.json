@@ -1,0 +1,34 @@
+{
+	"name": "SquashAndStretchers",
+	"plugin-id": "Sprite",
+	"sid": 326165161482729,
+	"instanceVariables": [
+		{
+			"name": "BaseWidth",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 703801237310908
+		},
+		{
+			"name": "BaseHeight",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 439689771916003
+		}
+	],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Sin",
+			"name": "SquashSine",
+			"sid": 231565063842235
+		}
+	],
+	"effectTypes": [],
+	"members": [
+		"BasicAnt",
+		"SpitterAnt",
+		"TurretEnemy"
+	]
+}

@@ -1,0 +1,104 @@
+{
+	"name": "BasicAnt",
+	"plugin-id": "Sprite",
+	"sid": 896551754429339,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 768966866775332
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 279,
+						"height": 251,
+						"originX": 0.5,
+						"originY": 0.9960159362549801,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6167862,
+						"collisionPoly": {
+							"points": [
+								0.08243727598566308,
+								0.00398406374501992,
+								0.996415770609319,
+								0.5338645418326693,
+								0.985663082437276,
+								0.7410358565737052,
+								0.9032258064516129,
+								0.9960159362549801,
+								0.3584229390681004,
+								0.9960159362549801,
+								0.23297491039426524,
+								0.9163346613545816,
+								0.08602150537634409,
+								0.6573705179282868,
+								0.014336917562724014,
+								0.4581673306772908,
+								0.0035842293906810036,
+								0.09561752988047809
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 277,
+						"height": 255,
+						"originX": 0.5,
+						"originY": 0.9764705882352941,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4795872,
+						"collisionPoly": {
+							"points": [
+								0.26353790613718414,
+								0.00392156862745098,
+								1,
+								0.5450980392156862,
+								0.9927797833935018,
+								0.796078431372549,
+								0.9314079422382672,
+								0.9764705882352941,
+								0.5884476534296029,
+								0.9764705882352941,
+								0.19133574007220217,
+								0.788235294117647,
+								0.08303249097472924,
+								0.6666666666666666,
+								0.010830324909747292,
+								0.47058823529411764,
+								0.007220216606498195,
+								0.19215686274509805
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 554199874194480,
+				"name": "Walk",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

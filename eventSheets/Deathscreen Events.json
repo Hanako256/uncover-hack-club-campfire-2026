@@ -1,0 +1,108 @@
+{
+	"name": "Deathscreen Events",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "Shared Events"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 172073085172365
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 295875886293967,
+					"parameters": {
+						"object-to-create": "Text",
+						"layer": "\"Main\"",
+						"x": "427",
+						"y": "200",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "Text",
+					"sid": 223822265429690,
+					"parameters": {
+						"text": "\"Passed \"&EncounterNumber-1&\" Encounters\""
+					}
+				},
+				{
+					"id": "stop-all",
+					"objectClass": "Audio",
+					"sid": 925772827568312
+				}
+			],
+			"sid": 314223267932976
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-object-clicked",
+					"objectClass": "Mouse",
+					"sid": 495284976528268,
+					"parameters": {
+						"mouse-button": "left",
+						"click-type": "clicked",
+						"object-clicked": "MenuButton"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 598122401660005,
+					"parameters": {
+						"object-to-create": "Fader",
+						"layer": "\"Overlay\"",
+						"x": "ViewportMidX(\"Overlay\")",
+						"y": "ViewportMidY(\"Overlay\")",
+						"create-hierarchy": false,
+						"template-name": "\"FadeIn\""
+					}
+				},
+				{
+					"id": "fade-volume",
+					"objectClass": "Audio",
+					"sid": 802564910456413,
+					"parameters": {
+						"tag": "\"MenuMusic\"",
+						"db": "-100",
+						"duration": "Fader.Fade.FadeInTime*1.1",
+						"ending": "stop"
+					}
+				},
+				{
+					"id": "wait",
+					"objectClass": "System",
+					"sid": 236953167125956,
+					"parameters": {
+						"seconds": "Fader.Fade.FadeInTime*1.25",
+						"use-timescale": true
+					}
+				},
+				{
+					"id": "go-to-layout",
+					"objectClass": "System",
+					"sid": 427325668598719,
+					"parameters": {
+						"layout": "Menu"
+					}
+				}
+			],
+			"sid": 829415886394424
+		}
+	],
+	"sid": 813139304920906
+}

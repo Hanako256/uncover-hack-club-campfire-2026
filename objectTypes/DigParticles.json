@@ -1,0 +1,24 @@
+{
+	"name": "DigParticles",
+	"plugin-id": "Particles",
+	"sid": 692054576485683,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"editorNewInstanceTemplateName": "Base",
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"image": {
+		"width": 159,
+		"height": 159,
+		"originX": 0.5,
+		"originY": 0.5,
+		"originalSource": "",
+		"exportFormat": "lossless",
+		"exportQuality": 0.8,
+		"fileType": "image/png",
+		"imageSpriteId": 9791560,
+		"useCollisionPoly": true,
+		"tag": ""
+	}
+}

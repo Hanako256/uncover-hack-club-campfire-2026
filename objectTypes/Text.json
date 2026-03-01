@@ -1,0 +1,27 @@
+{
+	"name": "Text",
+	"plugin-id": "Text",
+	"sid": 206829296631177,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "GlowForce",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 367999137018271
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [
+		{
+			"effectId": "glowhorizontal",
+			"name": "GlowHorizontal"
+		},
+		{
+			"effectId": "glowvertical",
+			"name": "GlowVertical"
+		}
+	]
+}
